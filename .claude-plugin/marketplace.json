@@ -40,7 +40,7 @@
     {
       "name": "pptx-report-style",
       "description": "製作 PowerPoint 工程報告（8D、FACA、測試計畫、proposal、schedule review）時，套用像人寫的工程報告版面與用詞，避免「太 AI」的排版與文句。",
-      "version": "3.0.0",
+      "version": "5.0.0",
       "source": "./",
       "strict": false,
       "skills": [
@@ -55,6 +55,16 @@
       "strict": false,
       "skills": [
         "./skills/project-init"
+      ]
+    },
+    {
+      "name": "report-content",
+      "description": "寫工程報告（FACA、8D、原理解釋＋失效分析、數據分析／規格提案）時，決定報告要有哪些頁或章節、每頁寫什麼、數字和證據怎麼寫、用詞怎麼避免「太 AI」。",
+      "version": "1.0.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/report-content"
       ]
     }
   ]

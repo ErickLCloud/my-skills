@@ -1,6 +1,6 @@
 ---
 name: pptx-report-style
-description: 製作 PowerPoint 工程報告（8D、FACA、測試計畫、proposal、schedule review）時，套用像人寫的工程報告版面與用詞，避免「太 AI」的排版與文句。只要使用者要產出或修改 .pptx 報告、簡報、summary 頁，或說「排版」「太 AI」「像人寫的」，就先用這個 skill 決定版型與寫法，再交給 pptx skill 實際建檔。
+description: 製作 PowerPoint 工程報告（8D、FACA、測試計畫、proposal、schedule review）時，套用像人寫的工程報告版面與用詞，避免「太 AI」的排版與文句。只要使用者要產出或修改 .pptx 報告、簡報、summary 頁，或說「排版」「太 AI」「像人寫的」，就先用這個 skill 決定版型與寫法，再交給 pptx skill 實際建檔。內容和用詞先看 report-content。
 ---
 
 # PPT 報告風格
@@ -15,7 +15,7 @@ description: 製作 PowerPoint 工程報告（8D、FACA、測試計畫、proposa
 
 ## 版面規則
 
-- 一頁一個重點。標題寫成一句結論或短語，不用「主題：副標」或「X — Y」，頁碼不放進標題 [#8]。
+- 標題寫成結論句（規則見 report-content）。這裡只管格式：不用「主題：副標」或「X — Y」，頁碼不放進標題，標題要在一行內放得下 [#8]。
 - Summary 頁用「Issue 橫幅 + 3 欄編號 + 每欄一張圖」，不要堆文字列。這是使用者手改後的偏好版型。
 - 能用圖就不用句子。步驟、流程、margin window、Pass/Fail 都先想圖：時間軸、✘ ● ▲ 標記、左右對照示意圖。使用者要的是「一眼看懂」[#4, #7]。
 - 表格頁可以字多，但字級要夠大（正文 ≥12pt，表格 ≥12pt；使用者明確要過 14pt）。任何地方不低於 10pt [#5]。
@@ -26,20 +26,14 @@ description: 製作 PowerPoint 工程報告（8D、FACA、測試計畫、proposa
 
 ## 文字規則
 
-- 用短句和直述。一句一個意思，不用括號補證明、不用 "X, not Y" 對比句 [#11]。
-- 同一個結論只在一處完整講（通常是 summary 頁），其他頁只引用 [#10]。
-- 不寫「This slide shows…」「本頁說明…」這種導讀句 [#9]。
-- 內部術語要換成讀者看得懂的話，或加一行圖例（σ、A3 black、steel-safe 這類）[#12]。
-- "Source:" 行最多一行，放頁尾小字；不要一頁三五條。
-- 沒驗證的事不寫成肯定句。不確定就寫「待確認」並標誰確認 [#12]。
-- 符號（→、~、≈、破折號）一頁不超過 3 個，其餘用完整的字。
-- 避免空泛詞：全面、深入、賦能、關鍵（用在沒有證據的地方）。
+內容、骨架、數字和用詞的規則都在 report-content skill，先照它寫內容，再回到這裡處理版面。這裡只保留和版面有關的一條：
+- "Source:" 最多一行，放在頁尾，用小字。
 
 ## 做完要檢查
 
 1. 跑 lint：`python -I <此 skill 目錄>/scripts/lint_deck.py <輸出的.pptx>`（需要 python-pptx）。
 2. 警告 ≥3 條就回頭修，優先處理 allcaps_labels、title_formula_ratio、this_slide_lines、text_cards、小字。
-3. lint 不看圖好不好懂、版型像不像參考檔，這兩項要自己轉成圖片檢查，並請使用者看第 1 頁和 summary 頁。
+3. lint 不看重疊、圖好不好懂、版型像不像參考檔。交出前把**每一頁**轉成圖片看過：字有沒有壓到標題列、圖有沒有蓋到 logo 或頁尾、群組縮放後標籤有沒有換行、標題有沒有變兩行。再請使用者看第 1 頁和 summary 頁。
 4. 版本管理照專案 output 規則：存成 `_vN`，不覆蓋舊版。
 
 ## 門檻的來源（可依使用者調整）
